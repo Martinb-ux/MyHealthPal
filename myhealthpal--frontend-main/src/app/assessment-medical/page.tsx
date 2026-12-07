@@ -1,18 +1,12 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import Navbar from "@/components/navbar/navbar";
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 
-
 export default function MedicalAssessment() {
   const router = useRouter();
   const [userId, setUserId] = useState<string | null>(null);
-
-  useEffect(() => {
-    document.title = "myhealthpal - assessment";
-  }, []);
 
   useEffect(() => {
     const query = new URLSearchParams(window.location.search);
@@ -71,8 +65,7 @@ export default function MedicalAssessment() {
           throw new Error("Failed to update medical history");
         }
 
-        const data = await response.json();
-        console.log("Medical history updated:", data);
+        await response.json();
 
         const sessionResponse = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/sessions?userId=${userId}`, {
           method: "POST",
@@ -90,11 +83,9 @@ export default function MedicalAssessment() {
         }
 
         const sessionData = await sessionResponse.json();
-        console.log("Session created:", sessionData);
-
         router.push(`/doctor?sessionId=${sessionData.id}`);
-      } catch (error: any) {
-        setError(error.message);
+      } catch (err: unknown) {
+        setError(err instanceof Error ? err.message : "Something went wrong.");
       } finally {
         setLoading(false);
       }
