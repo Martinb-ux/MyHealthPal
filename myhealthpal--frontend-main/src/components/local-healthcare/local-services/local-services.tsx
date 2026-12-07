@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image, { StaticImageData } from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 
 import image1 from "@/assets/healthcare_images/hospital_1.jpg";
 import image2 from "@/assets/healthcare_images/hospital_2.jpg";
@@ -64,21 +64,13 @@ export default function LocalHealthcareServices() {
     }
   }, []);
 
-  useEffect(() => {
-    if (location) {
-      fetchNearbyHealthcarePlaces(location.latitude, location.longitude, radius);
-    }
-  }, [location, radius]);
-
-  const fetchNearbyHealthcarePlaces = async (latitude: number, longitude: number, maxDistance: number) => {
+  const fetchNearbyHealthcarePlaces = useCallback(async (latitude: number, longitude: number, maxDistance: number) => {
     try {
       const response = await fetch(
         `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/healthcare-places/nearby?latitude=${latitude}&longitude=${longitude}&maxDistance=${maxDistance}`
       );
 
-      if (!response.ok) {
-        throw new Error("Failed to fetch nearby healthcare places");
-      }
+      if (!response.ok) throw new Error();
 
       const data: HealthCarePlace[] = await response.json();
       setNearbyHealthcarePlaces(
@@ -87,10 +79,16 @@ export default function LocalHealthcareServices() {
           link: `https://www.google.com/maps?q=${place.latitude},${place.longitude}`,
         }))
       );
-    } catch (error) {
-      setError("There was an error fetching nearby healthcare places");
+    } catch {
+      setError("There was an error fetching nearby healthcare places.");
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    if (location) {
+      fetchNearbyHealthcarePlaces(location.latitude, location.longitude, radius);
+    }
+  }, [location, radius, fetchNearbyHealthcarePlaces]);
 
   return (
     <div className="flex flex-col gap-5 my-5">
@@ -134,7 +132,7 @@ export default function LocalHealthcareServices() {
                 {/* Card Body */}
                 <div className="card-body p-4 flex flex-col justify-between h-[calc(100%-10rem)]">
                   <h2 className="card-title text-base text-myblue">{place.name}</h2>
-                  <p className="text-sm">Address: {place.address}</p>
+                  <p className="text-sm text-gray-500">{place.address}</p>
                   <div className="card-actions justify-end">
                     {place.link ? (
                       <Link href={place.link} target="_blank" rel="noopener noreferrer">
