@@ -29,13 +29,10 @@ export default function DoctorChat({ sessionId }: { sessionId: number }) {
     const fetchMessages = async () => {
       try {
         const response = await fetch(`${BASE_URL}/api/messages/session/${sessionId}`);
-        if (!response.ok) {
-          throw new Error("Failed to fetch messages");
-        }
+        if (!response.ok) throw new Error("Failed to fetch messages");
         const data: Message[] = await response.json();
         setMessages(data);
-      } catch (err) {
-        console.error(err);
+      } catch {
         setError("Failed to load messages. Please refresh the page.");
       }
     };
@@ -80,24 +77,18 @@ export default function DoctorChat({ sessionId }: { sessionId: number }) {
         ...prev,
         { ...data.gptResponse, sender: "ChatGPT" },
       ]);
-    } catch (err) {
-      console.error(err);
+    } catch {
       setError("Failed to send message. Please try again.");
     }
   };
 
   const handleVisionResult = async (visionResult: string) => {
-    if (!sessionId) {
-      console.error("Session ID is not set.");
-      return;
-    }
+    if (!sessionId) return;
 
     try {
       const response = await fetch(`${BASE_URL}/api/messages/${sessionId}`, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           content: `The medicine I want help understanding is: ${visionResult}`,
           sender: "user",
@@ -106,17 +97,13 @@ export default function DoctorChat({ sessionId }: { sessionId: number }) {
       });
 
       if (response.ok) {
-        const data = await response.json();
-        console.log("Message sent successfully:", data);
-        // Refresh the messages after a successful message transmission
-        // Instead of reloading the page, fetch the messages again
-        const refreshedMessages = await fetch(`${BASE_URL}/api/messages/session/${sessionId}`).then(res => res.json());
-        setMessages(refreshedMessages);
+        const refreshed = await fetch(`${BASE_URL}/api/messages/session/${sessionId}`).then(res => res.json());
+        setMessages(refreshed);
       } else {
-        console.error("Failed to send message:", await response.text());
+        setError("Failed to send vision result.");
       }
-    } catch (error) {
-      console.error("Error sending message:", error);
+    } catch {
+      setError("Error sending vision result.");
     } finally {
       setShowCamera(false);
     }
@@ -164,32 +151,28 @@ export default function DoctorChat({ sessionId }: { sessionId: number }) {
         )}
       </div>
 
-      <div className="mt-4 flex items-center space-x-2 rounded-full border-4 border-myblue p-2">
+      <div className="mt-4 flex items-center gap-2 rounded-full border-2 border-myblue px-4 py-2">
         <input
           type="text"
           placeholder="Describe your symptoms..."
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          onKeyPress={handleKeyPress}
-          className="input flex-1  bg-transparent placeholder-grey-400 border-none focus:text-gray-800 focus:bg-transparent focus:outline-none"
+          onKeyDown={handleKeyPress}
+          className="input flex-1 bg-transparent border-none focus:bg-transparent focus:outline-none text-sm"
         />
-        {/* Camera Button */}
         <button
           onClick={() => setShowCamera(true)}
-          className="relative bg-red-700 text-myblue p-2 rounded-full focus:outline-none w-6 h-12 overflow-hidden"
-          title="Open Camera"
+          className="btn btn-circle btn-ghost text-myblue hover:bg-blue-50"
+          title="Scan medication"
         >
-          <span className="absolute top-0 left-0 w-full h-1/2 bg-blue-700"></span>
-          {/* Open Camera */}
+          <svg xmlns="http://www.w3.org/2000/svg" height="22px" viewBox="0 -960 960 960" width="22px" fill="currentColor"><path d="M480-260q75 0 127.5-52.5T660-440q0-75-52.5-127.5T480-620q-75 0-127.5 52.5T300-440q0 75 52.5 127.5T480-260Zm0-80q-42 0-71-29t-29-71q0-42 29-71t71-29q42 0 71 29t29 71q0 42-29 71t-71 29ZM160-120q-33 0-56.5-23.5T80-200v-480q0-33 23.5-56.5T160-760h126l74-80h240l74 80h126q33 0 56.5 23.5T880-680v480q0 33-23.5 56.5T800-120H160Z"/></svg>
         </button>
-
-        {/* Send Button */}
-        <button 
-          onClick={handleSendMessage} 
-          className="btn btn-circle bg-myblue hover:bg-gray-500 text-white border-none"
+        <button
+          onClick={handleSendMessage}
+          className="btn btn-circle bg-myblue hover:bg-blue-700 text-white border-none"
           disabled={!input.trim()}
-          >
-          <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e8eaed"><path d="M440-160v-487L216-423l-56-57 320-320 320 320-56 57-224-224v487h-80Z"/></svg>
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" height="22px" viewBox="0 -960 960 960" width="22px" fill="#e8eaed"><path d="M440-160v-487L216-423l-56-57 320-320 320 320-56 57-224-224v487h-80Z"/></svg>
         </button>
       </div>
 
