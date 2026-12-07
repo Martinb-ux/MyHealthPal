@@ -1,6 +1,4 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-// src/components/SpeechToTextPage.tsx
-
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
@@ -34,7 +32,7 @@ interface MessageResponseDto {
 const BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8080";
 
-const SpeechToTextPage: React.FC = () => {
+const TherapistPage: React.FC = () => {
   const [isRecording, setIsRecording] = useState(false);
   const [isBotTalking, setIsBotTalking] = useState(false);
   const [currentSequence, setCurrentSequence] = useState<StaticImageData[]>([
@@ -71,9 +69,7 @@ const SpeechToTextPage: React.FC = () => {
 
         const session: Session = await response.json();
         setSessionId(session.id);
-        console.log("Therapy session created with ID:", session.id);
       } catch (err: any) {
-        console.error("Failed to create therapy session:", err);
         setError("Failed to create therapy session. Please try again later.");
       }
     };
@@ -163,7 +159,6 @@ const SpeechToTextPage: React.FC = () => {
       };
 
       audio.onended = () => {
-        console.log("Audio playback finished.");
         setIsBotTalking(false);
         clearInterval(imageInterval);
         setCurrentSequence([muteImage]);
@@ -200,13 +195,11 @@ const SpeechToTextPage: React.FC = () => {
     recognition.maxAlternatives = 1;
 
     recognition.onstart = () => {
-      console.log("Speech recognition started.");
       setIsRecording(true);
     };
 
     recognition.onresult = async (event: SpeechRecognitionEvent) => {
       const speechResult = event.results[0][0].transcript;
-      console.log("Transcribed text:", speechResult);
 
       const userMessage: Message = {
         id: Date.now(),
@@ -263,7 +256,6 @@ const SpeechToTextPage: React.FC = () => {
 
         await playTextToSpeech(gptMessage.content);
       } catch (err: any) {
-        console.error("Failed to send message:", err);
         setError("Failed to send message. Please try again.");
 
         // **Remove the temporary loading message in case of error**
@@ -274,13 +266,11 @@ const SpeechToTextPage: React.FC = () => {
     };
 
     recognition.onerror = (event: SpeechRecognitionErrorEvent) => {
-      console.error("Speech recognition error:", event.error);
       setError(`Speech recognition error: ${event.error}`);
       setIsRecording(false);
     };
 
     recognition.onend = () => {
-      console.log("Speech recognition ended.");
       setIsRecording(false);
     };
 
@@ -293,49 +283,55 @@ const SpeechToTextPage: React.FC = () => {
     }
   };
 
+  const statusLabel = isBotTalking
+    ? "Speaking..."
+    : isRecording
+    ? "Listening..."
+    : sessionId
+    ? "Tap the mic to speak"
+    : "Starting session...";
+
   return (
     <div className="flex flex-col h-screen w-full max-w-[80%] m-auto">
       <Navbar />
       <div className="flex justify-center items-center gap-10 h-full">
-        {/* Bot Image */}
-        <Image
-          src={currentSequence[sequenceIndex]}
-          alt="Bot"
-          className="w-2/6 h-auto "
-        />
+        <div className="flex flex-col items-center gap-3">
+          <Image
+            src={currentSequence[sequenceIndex]}
+            alt="Pal therapist bot"
+            className="w-48 h-auto"
+          />
+          <span className="text-xs text-gray-400 font-light">{statusLabel}</span>
+        </div>
 
-        {/* Message Container */}
-        {messages.length > 0 && ( // Render only if messages exist
-          <div className="flex flex-col flex-1 w-full max-w-[600px] overflow-y-scroll max-h-[350px] shadow-xl border-2 rounded-xl p-4">
+        {messages.length > 0 && (
+          <div className="flex flex-col flex-1 w-full max-w-[520px] overflow-y-auto max-h-[420px] rounded-2xl border border-gray-100 shadow-sm bg-gray-50 p-4 gap-3">
             {messages.map((msg) => (
               <div
                 key={msg.id}
-                className={`flex flex-col ${
-                  msg.sender === "You" ? "items-end" : "items-start"
-                } mb-4`}
+                className={`flex flex-col ${msg.sender === "You" ? "items-end" : "items-start"}`}
               >
+                <span className="text-xs text-gray-400 mb-1 px-1">{msg.sender}</span>
                 <div
-                  className={`px-4 py-2 rounded-lg shadow ${
+                  className={`px-4 py-2.5 rounded-2xl text-sm max-w-[85%] ${
                     msg.sender === "You"
-                      ? "bg-blue-200 text-right"
-                      : "bg-white text-left"
+                      ? "bg-myblue text-white rounded-tr-sm"
+                      : "bg-white text-gray-800 border border-gray-100 rounded-tl-sm shadow-sm"
                   }`}
                 >
-                  <strong>{msg.sender}:</strong>
-                  {/* **Render Loading Animation for Temporary Messages** */}
                   {msg.sender === "Therapist" && msg.content === "LOADING" ? (
-                    <div className="flex space-x-1 mt-1">
-                      <span className="w-2 h-2 bg-gray-500 rounded-full animate-bounce"></span>
-                      <span className="w-2 h-2 bg-gray-500 rounded-full animate-bounce delay-200"></span>
-                      <span className="w-2 h-2 bg-gray-500 rounded-full animate-bounce delay-400"></span>
+                    <div className="flex space-x-1 py-1">
+                      <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" />
+                      <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce [animation-delay:150ms]" />
+                      <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce [animation-delay:300ms]" />
                     </div>
                   ) : (
-                    <p className="mt-1">{msg.content}</p>
+                    <p>{msg.content}</p>
                   )}
-                  <span className="text-xs text-gray-500 mt-1">
-                    {new Date(msg.timestamp).toLocaleTimeString()}
-                  </span>
                 </div>
+                <span className="text-xs text-gray-300 mt-1 px-1">
+                  {new Date(msg.timestamp).toLocaleTimeString()}
+                </span>
               </div>
             ))}
             <div ref={messagesEndRef} />
@@ -343,37 +339,28 @@ const SpeechToTextPage: React.FC = () => {
         )}
       </div>
 
-      {/* Controls */}
-      <div className="mt-4 flex justify-center gap-4 pb-8">
-        {isRecording ? (
-          <button
-            onClick={stopRecording}
-            disabled={isBotTalking}
-            className="bg-red-500 text-white px-4 py-2 rounded-full disabled:opacity-50"
-          >
-            Stop Recording
-          </button>
-        ) : (
-          <button
-            onClick={startRecording}
-            disabled={isBotTalking}
-            className="bg-blue-500 text-white px-4 py-2 rounded-full disabled:opacity-50"
-          >
-            Start Recording
-          </button>
+      <div className="flex flex-col items-center gap-2 pb-10">
+        {error && (
+          <p className="text-xs text-red-500">{error}</p>
         )}
+        <button
+          onClick={isRecording ? stopRecording : startRecording}
+          disabled={isBotTalking || !sessionId}
+          className={`w-16 h-16 rounded-full flex items-center justify-center shadow-md transition-all disabled:opacity-40 ${
+            isRecording
+              ? "bg-red-500 animate-pulse"
+              : "bg-myblue hover:bg-blue-700"
+          }`}
+        >
+          {isRecording ? (
+            <svg xmlns="http://www.w3.org/2000/svg" height="28px" viewBox="0 -960 960 960" width="28px" fill="white"><path d="M320-640v320q0 17 11.5 28.5T360-280h240q17 0 28.5-11.5T640-320v-320q0-17-11.5-28.5T600-660H360q-17 0-28.5 11.5T320-640Z"/></svg>
+          ) : (
+            <svg xmlns="http://www.w3.org/2000/svg" height="28px" viewBox="0 -960 960 960" width="28px" fill="white"><path d="M480-400q-50 0-85-35t-35-85v-240q0-50 35-85t85-35q50 0 85 35t35 85v240q0 50-35 85t-85 35Zm0-240Zm-40 520v-123q-104-14-172-93t-68-184h80q0 83 58.5 141.5T480-320q83 0 141.5-58.5T680-520h80q0 105-68 184t-172 93v123h-80Zm40-360q17 0 28.5-11.5T520-520v-240q0-17-11.5-28.5T480-800q-17 0-28.5 11.5T440-760v240q0 17 11.5 28.5T480-480Z"/></svg>
+          )}
+        </button>
       </div>
-
-      {/* Error */}
-      {error && (
-        <div className="mt-4 p-4 bg-red-100 text-red-700 rounded-md text-center">
-          {error}
-        </div>
-      )}
     </div>
   );
 };
 
-// Removed inline styles and used Tailwind CSS classes instead for consistency
-
-export default SpeechToTextPage;
+export default TherapistPage;
