@@ -152,8 +152,22 @@ export default function LocalHealthcareServices() {
       </div>
 
       ) : (
-        <div className="flex justify-center items-center h-64">
-          <span className="loading loading-spinner loading-lg"></span>
+        <div className="overflow-x-auto">
+          <ul className="flex space-x-4">
+            {[...Array(4)].map((_, i) => (
+              <li key={i} className="flex-none w-72">
+                <div className="card bg-mylightblue h-full animate-pulse">
+                  <div className="w-full h-40 bg-blue-200 rounded-t-lg" />
+                  <div className="card-body p-4 flex flex-col gap-3">
+                    <div className="h-4 bg-blue-200 rounded w-3/4" />
+                    <div className="h-3 bg-blue-200 rounded w-full" />
+                    <div className="h-3 bg-blue-200 rounded w-2/3" />
+                    <div className="h-8 bg-blue-200 rounded-full w-28 mt-2 self-end" />
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       )}
     </div>
