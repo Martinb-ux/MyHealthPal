@@ -1,5 +1,12 @@
 import Link from "next/link";
 
+const tips = [
+  { emoji: "💧", tip: "Drink at least 8 glasses of water daily to stay hydrated." },
+  { emoji: "🛌", tip: "Aim for 7–9 hours of sleep each night for optimal recovery." },
+  { emoji: "🚶", tip: "30 minutes of walking a day reduces risk of heart disease." },
+  { emoji: "🥦", tip: "Fill half your plate with vegetables and fruits at every meal." },
+];
+
 const features = [
   {
     title: "Symptom Assessment",
@@ -80,6 +87,18 @@ export default function Landing() {
             <p className="text-xs text-gray-500 font-light leading-relaxed">{feature.description}</p>
           </Link>
         ))}
+      </div>
+
+      <div className="w-full max-w-[85%] flex flex-col gap-3">
+        <h2 className="text-sm font-semibold text-gray-500 uppercase tracking-widest">Daily Health Tips</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {tips.map((item) => (
+            <div key={item.tip} className="flex items-start gap-3 p-4 rounded-2xl bg-mygray border border-gray-100">
+              <span className="text-2xl">{item.emoji}</span>
+              <p className="text-xs text-gray-500 leading-relaxed">{item.tip}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
