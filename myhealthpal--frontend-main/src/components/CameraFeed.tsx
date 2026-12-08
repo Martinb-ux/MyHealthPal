@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 'use client';
 
 import React, { useRef, useEffect, useState } from 'react';
@@ -22,8 +21,6 @@ const CameraFeed: React.FC<CameraFeedProps> = ({ onVisionResult }) => {
     const loadModel = async () => {
       await tf.ready();
       model = await handpose.load();
-      console.log('Handpose model loaded.');
-
       startVideo();
     };
 
@@ -37,8 +34,8 @@ const CameraFeed: React.FC<CameraFeedProps> = ({ onVisionResult }) => {
             detectHands();
           };
         }
-      } catch (err) {
-        console.error('Error accessing the camera:', err);
+      } catch {
+        // Camera access denied or unavailable
       }
     };
 
@@ -106,19 +103,16 @@ const CameraFeed: React.FC<CameraFeedProps> = ({ onVisionResult }) => {
           const result = await response.json();
 
           if (response.ok) {
-            console.log('Vision API response:', result);
             const textAnnotations = result.responses[0]?.textAnnotations || [];
-            const detectedText = textAnnotations.map((item: any) => item.description).join(' ');
-
-            // Send the detected text to the parent component
+            const detectedText = textAnnotations
+              .map((item: { description: string }) => item.description)
+              .join(' ');
             onVisionResult(detectedText || 'No text detected.');
           } else {
-            console.error('Error from Vision API proxy:', result.error);
             onVisionResult(`Error: ${result.error}`);
           }
-        } catch (error) {
-          console.error('Error calling Vision API proxy:', error);
-          onVisionResult(`Error: ${error}`);
+        } catch {
+          onVisionResult('Error calling Vision API.');
         }
       };
       reader.readAsDataURL(imageBlob);
@@ -133,38 +127,25 @@ const CameraFeed: React.FC<CameraFeedProps> = ({ onVisionResult }) => {
       if (videoRef.current && videoRef.current.srcObject) {
         const tracks = (videoRef.current.srcObject as MediaStream).getTracks();
         tracks.forEach((track) => track.stop());
-        console.log('Camera stream stopped.');
       }
     };
   }, [alertShown, onVisionResult]);
 
   return (
-    <div style={styles.container}>
-      {/* Embed keyframes within a style tag */}
-      <style>
-        {`
-          @keyframes fadeIn {
-            from { opacity: 0; transform: translate(-50%, -30%); }
-            to { opacity: 1; transform: translate(-50%, -20%); }
-          }
-        `}
-      </style>
-      <div style={styles.videoWrapper}>
-        <video
-          ref={videoRef}
-          style={styles.video}
-          autoPlay
-          playsInline
-          muted
-        ></video>
+    <div className="flex justify-center items-center p-5 bg-gray-100">
+      <div className="relative w-full max-w-[500px] rounded-xl overflow-hidden shadow-lg bg-black">
+        <video ref={videoRef} autoPlay playsInline muted className="w-full h-auto block" />
         {alertShown && (
-          <div style={styles.popup}>
-            <button style={styles.closeButton} onClick={() => setAlertShown(false)}>
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white/95 px-8 py-5 rounded-xl shadow-xl z-10 w-4/5 max-w-sm text-center">
+            <button
+              onClick={() => setAlertShown(false)}
+              className="absolute top-2 right-3 text-2xl font-bold text-gray-600 hover:text-gray-900 bg-transparent border-none cursor-pointer"
+            >
               &times;
             </button>
-            <div style={styles.popupContent}>
-              <h2 style={styles.popupTitle}>Medicine Detected!</h2>
-              <p style={styles.popupMessage}>Discussing with Dr. Spigniv...</p>
+            <div className="mt-4">
+              <h2 className="text-lg font-semibold text-gray-800 mb-1">Medicine Detected!</h2>
+              <p className="text-sm text-gray-500">Discussing with Dr. Spigniv...</p>
             </div>
           </div>
         )}
@@ -173,71 +154,4 @@ const CameraFeed: React.FC<CameraFeedProps> = ({ onVisionResult }) => {
   );
 };
 
-const styles: { [key: string]: React.CSSProperties } = {
-  container: {
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: '20px',
-    backgroundColor: '#f0f2f5',
-    minHeight: '100vh',
-    boxSizing: 'border-box',
-  },
-  videoWrapper: {
-    position: 'relative',
-    width: '100%',
-    maxWidth: '500px',
-    borderRadius: '12px',
-    overflow: 'hidden',
-    boxShadow: '0 8px 16px rgba(0, 0, 0, 0.3)',
-    backgroundColor: '#000',
-  },
-  video: {
-    width: '100%',
-    height: 'auto',
-    display: 'block',
-  },
-  popup: {
-    position: 'absolute',
-    top: '50%',
-    left: '50%',
-    transform: 'translate(-50%, -50%)',
-    backgroundColor: 'rgba(255, 255, 255, 0.95)',
-    padding: '20px 30px',
-    borderRadius: '10px',
-    boxShadow: '0 8px 24px rgba(0, 0, 0, 0.2)',
-    zIndex: 10,
-    width: '80%',
-    maxWidth: '400px',
-    textAlign: 'center',
-    animation: 'fadeIn 0.3s ease-in-out',
-  },
-  closeButton: {
-    position: 'absolute',
-    top: '10px',
-    right: '15px',
-    background: 'transparent',
-    border: 'none',
-    fontSize: '24px',
-    fontWeight: 'bold',
-    cursor: 'pointer',
-    color: '#333',
-    lineHeight: '1',
-  },
-  popupContent: {
-    marginTop: '20px',
-  },
-  popupTitle: {
-    margin: '0 0 10px 0',
-    fontSize: '1.5em',
-    color: '#333',
-  },
-  popupMessage: {
-    margin: 0,
-    fontSize: '1em',
-    color: '#555',
-  },
-};
-
-// Adding keyframes within the component ensures they are loaded correctly
 export default CameraFeed;
