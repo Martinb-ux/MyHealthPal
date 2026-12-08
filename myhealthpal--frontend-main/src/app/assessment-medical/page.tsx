@@ -94,96 +94,84 @@ export default function MedicalAssessment() {
     }
   };
 
+  const selectClass = "select select-bordered w-full focus:bg-white focus:outline-none";
+  const labelClass = "text-xs font-medium text-gray-600 mb-1";
+
   return (
     <div className="flex flex-col h-screen w-full max-w-[80%] m-auto">
       <Navbar />
       <div className="h-full w-full flex flex-col items-center justify-center gap-4">
-        <h1 className="text-2xl text-myblue font-semibold">Your Health and Lifestyle</h1>
-        <form onSubmit={handleSubmit} className="flex flex-col gap-2">
-          <label className="form-control w-full max-w-xs">
-            <div className="label">
-              <span className="label-text">Pre-existing Conditions</span>
+        <div className="w-full max-w-md bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
+          <div className="flex items-center gap-2 mb-6">
+            <div className="flex gap-1">
+              <div className="w-8 h-1.5 rounded-full bg-gray-200" />
+              <div className="w-8 h-1.5 rounded-full bg-myblue" />
             </div>
-            <textarea
-              name="condition"
-              className="textarea textarea-bordered textarea-ghost focus:bg-white focus:outline-none"
-              placeholder="Enter your pre-existing conditions"
-              required
-              value={formData.condition}
-              onChange={handleChange}
-            />
-          </label>
+            <span className="text-xs text-gray-400">Step 2 of 2</span>
+          </div>
 
-          <label className="form-control w-full max-w-xs">
-            <div className="label">
-              <span className="label-text">Physical Activity Level</span>
+          <h1 className="text-xl font-semibold text-myblue mb-6">Your Health &amp; Lifestyle</h1>
+
+          <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+            <div>
+              <p className={labelClass}>Pre-existing Conditions</p>
+              <textarea
+                name="condition"
+                className="textarea textarea-bordered w-full focus:bg-white focus:outline-none text-sm"
+                placeholder="e.g. diabetes, hypertension, asthma..."
+                required
+                value={formData.condition}
+                onChange={handleChange}
+              />
             </div>
-            <select
-              name="activity"
-              className="select select-bordered select-ghost w-full max-w-xs focus:bg-white focus:outline-none"
-              value={formData.activity}
-              onChange={handleChange}
-              required
-            >
-              <option value="" disabled>
-                Physical Activity Level
-              </option>
-              <option value="Sedentary">Sedentary (Little to no activity)</option>
-              <option value="Lightly Active">Light (1-3 days/week)</option>
-              <option value="Moderately Active">Moderate (3-5 days/week)</option>
-              <option value="Very Active">Very Active (6-7 days/week)</option>
-              <option value="Intense">Intense (High intensity or physical job)</option>
-            </select>
-          </label>
 
-          <label className="form-control w-full max-w-xs">
-            <div className="label">
-              <span className="label-text">Dietary Habits</span>
+            <div>
+              <p className={labelClass}>Physical Activity Level</p>
+              <select name="activity" className={selectClass} value={formData.activity} onChange={handleChange} required>
+                <option value="" disabled>Select activity level</option>
+                <option value="Sedentary">Sedentary (little to no activity)</option>
+                <option value="Lightly Active">Light (1-3 days/week)</option>
+                <option value="Moderately Active">Moderate (3-5 days/week)</option>
+                <option value="Very Active">Very Active (6-7 days/week)</option>
+                <option value="Intense">Intense (high intensity or physical job)</option>
+              </select>
             </div>
-            <select
-              name="diet"
-              className="select select-bordered select-ghost w-full max-w-xs focus:bg-white focus:outline-none"
-              value={formData.diet}
-              onChange={handleChange}
-              required
-            >
-              <option value="" disabled>
-                Select your dietary habits
-              </option>
-              <option value="Very Healthy">Very Healthy</option>
-              <option value="Healthy">Healthy</option>
-              <option value="Moderate">Moderate</option>
-              <option value="Unhealthy">Unhealthy</option>
-              <option value="Very Unhealthy">Very Unhealthy</option>
-            </select>
-          </label>
 
-          <label className="form-control w-full max-w-xs">
-            <div className="label">
-              <span className="label-text">Smoking/Alcohol Use</span>
+            <div>
+              <p className={labelClass}>Dietary Habits</p>
+              <select name="diet" className={selectClass} value={formData.diet} onChange={handleChange} required>
+                <option value="" disabled>Select dietary habits</option>
+                <option value="Very Healthy">Very Healthy</option>
+                <option value="Healthy">Healthy</option>
+                <option value="Moderate">Moderate</option>
+                <option value="Unhealthy">Unhealthy</option>
+                <option value="Very Unhealthy">Very Unhealthy</option>
+              </select>
             </div>
-            <select
-              name="smoking"
-              className="select select-bordered select-ghost w-full max-w-xs focus:bg-white focus:outline-none"
-              value={formData.smoking}
-              onChange={handleChange}
-              required
-            >
-              <option value="" disabled>
-                Select your smoking/alcohol use
-              </option>
-              <option value="None">None</option>
-              <option value="Occasional">Occasional</option>
-              <option value="Regular">Regular</option>
-              <option value="Heavy">Heavy</option>
-            </select>
-          </label>
 
-          <button type="submit" className="w-full max-w-xs btn bg-myblue hover:bg-gray-500 border-none rounded-full mt-2 text-white" disabled={loading}>
-            {loading ? "Submitting..." : "Submit"}
-          </button>
-          {error && <p className="text-red-500">{error}</p>}
-        </form>
+            <div>
+              <p className={labelClass}>Smoking / Alcohol Use</p>
+              <select name="smoking" className={selectClass} value={formData.smoking} onChange={handleChange} required>
+                <option value="" disabled>Select usage</option>
+                <option value="None">None</option>
+                <option value="Occasional">Occasional</option>
+                <option value="Regular">Regular</option>
+                <option value="Heavy">Heavy</option>
+              </select>
+            </div>
+
+            {error && (
+              <div className="flex items-center gap-2 bg-red-50 border border-red-200 text-red-600 text-xs rounded-lg px-4 py-3">
+                <svg xmlns="http://www.w3.org/2000/svg" height="16px" viewBox="0 -960 960 960" width="16px" fill="currentColor"><path d="M480-280q17 0 28.5-11.5T520-320q0-17-11.5-28.5T480-360q-17 0-28.5 11.5T440-320q0 17 11.5 28.5T480-280Zm-40-160h80v-240h-80v240Zm40 360q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Z"/></svg>
+                {error}
+              </div>
+            )}
+
+            <button type="submit" className="btn bg-myblue hover:bg-blue-700 border-none rounded-full text-white w-full mt-2" disabled={loading}>
+              {loading ? <span className="loading loading-spinner loading-sm" /> : "Submit →"}
+            </button>
+          </form>
+        </div>
       </div>
     </div>
   );
