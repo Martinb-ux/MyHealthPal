@@ -15,7 +15,13 @@ const geistMono = localFont({
 
 export const metadata: Metadata = {
   title: "myhealthpal",
-  description: "myhealthpal by Masa, Erik, Yassine, and Wasif",
+  description: "Your trusted virtual health assistant — personalized symptom assessments, mental health support, and local healthcare services.",
+  keywords: ["health", "AI doctor", "symptom assessment", "mental health", "healthcare"],
+  openGraph: {
+    title: "myhealthpal",
+    description: "Your trusted virtual health assistant.",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
