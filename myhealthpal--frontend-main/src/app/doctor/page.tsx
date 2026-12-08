@@ -2,6 +2,7 @@
 
 import Navbar from "@/components/navbar/navbar";
 import DoctorChat from "@/components/doctor/doctor";
+import ErrorBoundary from "@/components/ErrorBoundary";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import spigniv from "@/assets/face/spigniv.png";
@@ -40,7 +41,9 @@ export default function AIDoctorPage() {
         </div>
         {sessionId ? (
           <div className="relative w-full h-full">
-            <DoctorChat sessionId={sessionId} />
+            <ErrorBoundary>
+              <DoctorChat sessionId={sessionId} />
+            </ErrorBoundary>
           </div>
         ) : (
           <div className="w-8 h-8 border-2 border-myblue border-t-transparent rounded-full animate-spin" />
