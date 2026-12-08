@@ -27,11 +27,7 @@ export async function POST(req: Request) {
       url,
       {
         input: { text },
-        voice: {
-          languageCode,
-          name: voiceName, // Use the selected voice
-        //   model: "en-US-Journey", // Use the Journey model
-        },
+        voice: { languageCode, name: voiceName },
         audioConfig: {
           audioEncoding,
           speakingRate: audioConfig.speakingRate,
@@ -39,20 +35,12 @@ export async function POST(req: Request) {
           volumeGainDb: audioConfig.volumeGainDb,
         },
       },
-      {
-        headers: {
-          'Content-Type': 'application/json',
-        },
-      }
+      { headers: { 'Content-Type': 'application/json' } }
     );
 
     return NextResponse.json(response.data, { status: 200 });
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  } catch (error: any) {
-    console.error('Text-to-Speech API Error:', error.response?.data || error.message);
-    return NextResponse.json(
-      { error: 'Failed to process text-to-speech request' },
-      { status: 500 }
-    );
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : 'Failed to process text-to-speech request';
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }
