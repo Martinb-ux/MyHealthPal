@@ -9,8 +9,18 @@
   --foreground: #171717;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   color: var(--foreground);
   background: var(--background);
   font-family: 'Poppins', Arial, Helvetica, sans-serif;
+}
+
+*:focus-visible {
+  outline: 2px solid #2260FF;
+  outline-offset: 2px;
+  border-radius: 4px;
 }
