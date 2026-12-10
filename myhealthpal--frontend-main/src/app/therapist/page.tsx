@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
@@ -69,7 +68,7 @@ const TherapistPage: React.FC = () => {
 
         const session: Session = await response.json();
         setSessionId(session.id);
-      } catch (err: any) {
+      } catch {
         setError("Failed to create therapy session. Please try again later.");
       }
     };
@@ -166,8 +165,7 @@ const TherapistPage: React.FC = () => {
       };
 
       audio.play();
-    } catch (err) {
-      console.error("Error playing text-to-speech audio:", err);
+    } catch {
       setIsBotTalking(false);
     }
   };
@@ -180,9 +178,8 @@ const TherapistPage: React.FC = () => {
 
     setError(null);
 
-    const SpeechRecognitionAPI =
-      (window as any).SpeechRecognition ||
-      (window as any).webkitSpeechRecognition;
+    const w = window as Window & { SpeechRecognition?: typeof SpeechRecognition; webkitSpeechRecognition?: typeof SpeechRecognition };
+    const SpeechRecognitionAPI = w.SpeechRecognition || w.webkitSpeechRecognition;
     if (!SpeechRecognitionAPI) {
       setError("Speech Recognition API is not supported in this browser.");
       return;
@@ -255,7 +252,7 @@ const TherapistPage: React.FC = () => {
         );
 
         await playTextToSpeech(gptMessage.content);
-      } catch (err: any) {
+      } catch {
         setError("Failed to send message. Please try again.");
 
         // **Remove the temporary loading message in case of error**
