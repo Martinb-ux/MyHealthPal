@@ -1,16 +1,12 @@
-"use client";
-
 import Navbar from "@/components/navbar/navbar";
 import UserForm from "@/components/assessment-user/userForm";
-import React, { useEffect } from "react";
+import type { Metadata } from "next";
 
+export const metadata: Metadata = {
+  title: "Assessment — MyHealthPal",
+};
 
 export default function UserAssessment() {
-  
-  useEffect(() => {
-    document.title = "myhealthpal - assessment";
-}, []); // Runs once when the component mounts
-
   return (
     <div className="flex flex-col h-screen w-full max-w-[80%] m-auto">
       <Navbar />
