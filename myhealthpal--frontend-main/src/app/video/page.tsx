@@ -1,14 +1,16 @@
 'use client';
 
-import React, { useRef, useEffect, useState } from 'react';
+import { useRef, useEffect, useState } from 'react';
 import * as tf from '@tensorflow/tfjs';
 import * as handpose from '@tensorflow-models/handpose';
 import '@tensorflow/tfjs-backend-webgl';
+import Navbar from '@/components/navbar/navbar';
 
 export default function VideoPage() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [alertShown, setAlertShown] = useState(false);
   const [visionResult, setVisionResult] = useState<string | null>(null);
+  const [modelLoading, setModelLoading] = useState(true);
   let detectionStartTime: number | null = null;
 
   useEffect(() => {
@@ -18,6 +20,7 @@ export default function VideoPage() {
     const loadModel = async () => {
       await tf.ready();
       model = await handpose.load();
+      setModelLoading(false);
       startVideo();
     };
 
@@ -107,17 +110,26 @@ export default function VideoPage() {
   }, [alertShown]);
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-gray-50 gap-5 p-5">
-      <video
-        ref={videoRef}
-        autoPlay
-        playsInline
-        muted
-        className="w-full max-w-[500px] rounded-xl border-2 border-gray-300 shadow-md"
-      />
-      <div className="w-full max-w-[500px] max-h-72 overflow-y-auto bg-white border border-gray-200 rounded-xl p-4">
-        <h3 className="text-sm font-semibold text-gray-600 mb-2">Detected Text</h3>
-        <pre className="text-xs text-gray-700 font-mono whitespace-pre-wrap">{visionResult || 'No result yet.'}</pre>
+    <div className="flex flex-col min-h-screen w-full max-w-[80%] m-auto">
+      <Navbar />
+      <div className="flex flex-col items-center justify-center flex-1 gap-5 py-10">
+        {modelLoading && (
+          <div className="flex items-center gap-2 text-sm text-gray-400">
+            <div className="w-4 h-4 border-2 border-myblue border-t-transparent rounded-full animate-spin" />
+            Loading hand detection model...
+          </div>
+        )}
+        <video
+          ref={videoRef}
+          autoPlay
+          playsInline
+          muted
+          className="w-full max-w-[500px] rounded-xl border-2 border-gray-200 shadow-md"
+        />
+        <div className="w-full max-w-[500px] max-h-72 overflow-y-auto bg-white border border-gray-100 rounded-xl p-4 shadow-sm">
+          <h3 className="text-sm font-semibold text-gray-600 mb-2">Detected Text</h3>
+          <pre className="text-xs text-gray-700 font-mono whitespace-pre-wrap">{visionResult || 'No result yet.'}</pre>
+        </div>
       </div>
     </div>
   );
