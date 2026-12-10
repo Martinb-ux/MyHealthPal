@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
-import CameraFeed from "@/components/CameraFeed"; // Ensure correct import path
+import CameraFeed from "@/components/CameraFeed";
 
 interface Message {
   id: number;
@@ -22,7 +22,7 @@ export default function DoctorChat({ sessionId }: { sessionId: number }) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [error, setError] = useState<string | null>(null);
-  const [showCamera, setShowCamera] = useState(false); // Camera state
+  const [showCamera, setShowCamera] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -120,8 +120,8 @@ export default function DoctorChat({ sessionId }: { sessionId: number }) {
     <div className="flex flex-col w-full m-auto max-w-3xl justify-end pb-8 h-full relative">
       <div className="h-full overflow-y-scroll max-h-[380px] p-4 border rounded-lg bg-transparent border-none ">
         {messages.length <= 2 ? (
-          <p className="text-center flex items-center justify-center h-full text-gray-500">
-            {/* You can add a starter message here if needed */}
+          <p className="text-center flex items-center justify-center h-full text-sm text-gray-400">
+            Describe your symptoms and I&apos;ll help you.
           </p>
         ) : (
           <div className="space-y-4">
@@ -182,8 +182,9 @@ export default function DoctorChat({ sessionId }: { sessionId: number }) {
             <button
               className="absolute top-2 right-2 bg-red-500 text-white p-2 rounded-full hover:bg-red-600 focus:outline-none"
               onClick={() => setShowCamera(false)}
+              aria-label="Close camera"
             >
-              ✕
+              <svg xmlns="http://www.w3.org/2000/svg" height="16px" viewBox="0 -960 960 960" width="16px" fill="white"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg>
             </button>
             <CameraFeed onVisionResult={handleVisionResult} />
           </div>
