@@ -50,8 +50,8 @@ export default function UserForm() {
 
       const data = await response.json();
       router.push(`/assessment-medical?userId=${data.id}`);
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to create user. Please try again.");
     } finally {
       setLoading(false);
     }
