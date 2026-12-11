@@ -3,7 +3,7 @@ import Footer from "@/components/footer/footer";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "myhealthpal - about us",
+  title: "About Us — MyHealthPal",
 };
 
 const team = [
@@ -29,6 +29,24 @@ export default function AboutUs() {
             <p className="text-sm text-gray-500 font-light leading-relaxed">
               myhealthpal was built by a team of engineering students at McGill University with a simple mission — make healthcare guidance more accessible, personal, and immediate for everyone.
             </p>
+          </div>
+
+          <div className="w-full flex flex-col gap-4 text-center max-w-[70%] mx-auto">
+            <h2 className="text-lg font-semibold text-gray-700">What We Built</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
+              <div className="p-5 rounded-2xl border border-gray-100 bg-white shadow-sm flex flex-col gap-2">
+                <p className="text-sm font-semibold text-myblue">AI Medical Doctor</p>
+                <p className="text-xs text-gray-500 leading-relaxed">GPT-powered symptom assessment with real-time medicine label scanning via Google Vision.</p>
+              </div>
+              <div className="p-5 rounded-2xl border border-gray-100 bg-white shadow-sm flex flex-col gap-2">
+                <p className="text-sm font-semibold text-myblue">Mental Health Companion</p>
+                <p className="text-xs text-gray-500 leading-relaxed">Voice-based therapy chat with 94% accurate sentiment detection and natural speech output.</p>
+              </div>
+              <div className="p-5 rounded-2xl border border-gray-100 bg-white shadow-sm flex flex-col gap-2">
+                <p className="text-sm font-semibold text-myblue">Local Healthcare Finder</p>
+                <p className="text-xs text-gray-500 leading-relaxed">Geolocation-based clinic finder with adjustable search radius and direct Maps integration.</p>
+              </div>
+            </div>
           </div>
 
           <div className="w-full">
