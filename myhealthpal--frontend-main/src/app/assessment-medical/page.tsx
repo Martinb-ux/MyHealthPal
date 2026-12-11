@@ -1,7 +1,7 @@
 "use client";
 
 import Navbar from "@/components/navbar/navbar";
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 
 export default function MedicalAssessment() {
@@ -43,12 +43,7 @@ export default function MedicalAssessment() {
       setLoading(true);
       setError(null);
 
-      const medicalHistory = `
-        Pre-existing Conditions: ${formData.condition}
-        Physical Activity Level: ${formData.activity}
-        Dietary Habits: ${formData.diet}
-        Smoking/Alcohol Use: ${formData.smoking}
-      `;
+      const medicalHistory = `Pre-existing Conditions: ${formData.condition}\nPhysical Activity Level: ${formData.activity}\nDietary Habits: ${formData.diet}\nSmoking/Alcohol Use: ${formData.smoking}`;
 
       try {
         if (!userId) throw new Error("User ID not found");
@@ -64,8 +59,6 @@ export default function MedicalAssessment() {
         if (!response.ok) {
           throw new Error("Failed to update medical history");
         }
-
-        await response.json();
 
         const sessionResponse = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/sessions?userId=${userId}`, {
           method: "POST",
