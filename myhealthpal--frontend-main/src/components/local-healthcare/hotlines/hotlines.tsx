@@ -1,18 +1,18 @@
 const hotlines = [
     {
         name: "Emergency Services",
-        number: "911",
-        description: "For immediate assistance in case of emergency.",
+        number: "999",
+        description: "For immediate police, fire, or ambulance assistance.",
     },
     {
-        name: "Mental Health Hotline",
-        number: "1-800-273-8255",
-        description: "For mental health support and crisis intervention.",
+        name: "Mental Health Helpline",
+        number: "15555",
+        description: "Free 24/7 mental health support and crisis intervention.",
     },
     {
         name: "Poison Control",
-        number: "1-800-222-1222",
-        description: "For poison-related emergencies and information.",
+        number: "03-2615-9833",
+        description: "National Poison Centre — for poison-related emergencies.",
     },
 ];
 
