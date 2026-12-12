@@ -10,3 +10,14 @@ node_modules/
 .next/
 dist/
 build/
+
+# Java compiled output
+*.class
+bin/
+out/
+target/
+
+# IDE
+.idea/
+*.iml
+.gradle/
