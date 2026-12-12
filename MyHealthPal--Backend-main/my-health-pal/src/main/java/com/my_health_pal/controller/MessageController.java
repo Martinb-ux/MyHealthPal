@@ -2,7 +2,6 @@ package com.my_health_pal.controller;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -21,13 +20,15 @@ import com.my_health_pal.service.MessageService;
 @RequestMapping("/api/messages")
 public class MessageController {
 
-    @Autowired
-    private MessageService messageService;
+    private final MessageService messageService;
+    private final MessageRepository messageRepository;
+    private final GPTService gptService;
 
-    @Autowired MessageRepository messageRepository;
-
-    @Autowired
-    private GPTService gptService;
+    public MessageController(MessageService messageService, MessageRepository messageRepository, GPTService gptService) {
+        this.messageService = messageService;
+        this.messageRepository = messageRepository;
+        this.gptService = gptService;
+    }
 
     @GetMapping
     public ResponseEntity<List<Message>> getAllMessages() {
@@ -44,7 +45,6 @@ public class MessageController {
         return ResponseEntity.ok(messageService.getMessagesBySessionId(id));
     }
 
-    // I don't wanna change endpoint so this is for the medical bot
     @PostMapping("/{sessionId}")
     public ResponseEntity<MessageResponseDto> createMessage(@RequestBody Message message, @PathVariable Long sessionId) {
         Message userMessage = messageService.createMessage(message, sessionId);
