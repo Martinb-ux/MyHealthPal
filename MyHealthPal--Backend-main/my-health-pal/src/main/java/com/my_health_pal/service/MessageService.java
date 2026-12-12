@@ -2,7 +2,6 @@ package com.my_health_pal.service;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.my_health_pal.model.Message;
@@ -13,14 +12,15 @@ import com.my_health_pal.repository.SessionRepository;
 @Service
 public class MessageService {
 
-    @Autowired
-    private MessageRepository messageRepository;
+    private final MessageRepository messageRepository;
+    private final SessionRepository sessionRepository;
+    private final SentimentService sentimentService;
 
-    @Autowired
-    private SessionRepository sessionRepository;
-
-    @Autowired
-    private SentimentService sentimentService;
+    public MessageService(MessageRepository messageRepository, SessionRepository sessionRepository, SentimentService sentimentService) {
+        this.messageRepository = messageRepository;
+        this.sessionRepository = sessionRepository;
+        this.sentimentService = sentimentService;
+    }
 
     public List<Message> getAllMessages() {
         return messageRepository.findAll();
@@ -55,6 +55,6 @@ public class MessageService {
 
     public Session getSessionById(Long sessionId) {
         return sessionRepository.findById(sessionId)
-                .orElseThrow(() -> new RuntimeException("User not found with ID: " + sessionId));
+                .orElseThrow(() -> new RuntimeException("Session not found with ID: " + sessionId));
     }
 }
