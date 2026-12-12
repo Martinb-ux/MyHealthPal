@@ -3,7 +3,6 @@ package com.my_health_pal.controller;
 import java.util.List;
 
 import com.my_health_pal.enums.SessionType;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -22,8 +21,11 @@ import com.my_health_pal.service.SessionService;
 @RequestMapping("/api/sessions")
 public class SessionController {
 
-    @Autowired
-    private SessionService sessionService;
+    private final SessionService sessionService;
+
+    public SessionController(SessionService sessionService) {
+        this.sessionService = sessionService;
+    }
 
     @GetMapping
     public ResponseEntity<List<Session>> getAllSessions() {
