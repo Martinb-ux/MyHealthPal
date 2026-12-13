@@ -1,8 +1,7 @@
 package com.my_health_pal.service;
+
 import com.my_health_pal.dto.MessageHistoryDto;
 import com.my_health_pal.model.Message;
-import com.my_health_pal.model.User;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.*;
 import org.springframework.stereotype.Service;
@@ -18,14 +17,17 @@ import java.util.Map;
 @Service
 public class GPTService {
 
-    @Autowired
-    private MessageService messageService;
+    private final MessageService messageService;
 
     @Value("${openai.api.key}")
     private String apiKey;
 
     @Value("${openai.api.url:https://api.openai.com/v1/chat/completions}")
     private String apiUrl;
+
+    public GPTService(MessageService messageService) {
+        this.messageService = messageService;
+    }
 
     public String getChatResponse(String prompt) {
         RestTemplate restTemplate = new RestTemplate();
@@ -83,7 +85,4 @@ public class GPTService {
 
         return messageService.createMessage(message, sessionId);
     }
-
 }
-
-
