@@ -2,7 +2,6 @@ package com.my_health_pal.service;
 
 import com.my_health_pal.model.HealthcarePlace;
 import com.my_health_pal.repository.HealthcarePlaceRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -10,8 +9,11 @@ import java.util.List;
 @Service
 public class HealthcarePlaceService {
 
-    @Autowired
-    private HealthcarePlaceRepository healthcarePlaceRepository;
+    private final HealthcarePlaceRepository healthcarePlaceRepository;
+
+    public HealthcarePlaceService(HealthcarePlaceRepository healthcarePlaceRepository) {
+        this.healthcarePlaceRepository = healthcarePlaceRepository;
+    }
 
     public List<HealthcarePlace> getAllHealthcarePlaces() {
         return healthcarePlaceRepository.findAll();
