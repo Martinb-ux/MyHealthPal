@@ -2,7 +2,6 @@ package com.my_health_pal.service;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.my_health_pal.model.Message;
@@ -14,14 +13,15 @@ import com.my_health_pal.repository.UserRepository;
 @Service
 public class SessionService {
 
-    @Autowired
-    private SessionRepository sessionRepository;
+    private final SessionRepository sessionRepository;
+    private final UserRepository userRepository;
+    private final MessageService messageService;
 
-    @Autowired
-    private UserRepository userRepository;
-
-    @Autowired
-    private MessageService messageService;
+    public SessionService(SessionRepository sessionRepository, UserRepository userRepository, MessageService messageService) {
+        this.sessionRepository = sessionRepository;
+        this.userRepository = userRepository;
+        this.messageService = messageService;
+    }
 
     public List<Session> getAllSessions() {
         return sessionRepository.findAll();
