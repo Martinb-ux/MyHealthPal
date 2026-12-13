@@ -2,7 +2,6 @@ package com.my_health_pal.controller;
 
 import com.my_health_pal.model.Diagnosis;
 import com.my_health_pal.service.DiagnosisService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -12,8 +11,11 @@ import java.util.List;
 @RequestMapping("/api/diagnoses")
 public class DiagnosisController {
 
-    @Autowired
-    private DiagnosisService diagnosisService;
+    private final DiagnosisService diagnosisService;
+
+    public DiagnosisController(DiagnosisService diagnosisService) {
+        this.diagnosisService = diagnosisService;
+    }
 
     @GetMapping
     public ResponseEntity<List<Diagnosis>> getAllDiagnoses() {
