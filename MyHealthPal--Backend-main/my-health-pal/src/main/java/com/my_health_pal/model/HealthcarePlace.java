@@ -14,22 +14,22 @@ import lombok.Setter;
 @AllArgsConstructor
 public class HealthcarePlace {
 
-      @Id
-      @GeneratedValue(strategy = GenerationType.IDENTITY)
-      private Long id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-      @Column(nullable = false)
-      private String name;
+    @Column(nullable = false)
+    private String name;
 
-      @Column(nullable = false)
-      private String address;
+    @Column(nullable = false)
+    private String address;
 
-      @Column(nullable = false)
-      private double latitude;
+    @Column(nullable = false)
+    private double latitude;
 
-      @Column(nullable = false)
-      private double longitude;
+    @Column(nullable = false)
+    private double longitude;
 
-      @Column(nullable = false)
-      private String imageUrl;
+    @Column(nullable = false)
+    private String imageUrl;
 }
