@@ -24,7 +24,7 @@ public class Message {
     private Session session;
 
     @Column(nullable = false)
-    private String sender; // "user" or "ChatGPT"
+    private String sender;
 
     @Column(nullable = false, length = 5000)
     private String content;
