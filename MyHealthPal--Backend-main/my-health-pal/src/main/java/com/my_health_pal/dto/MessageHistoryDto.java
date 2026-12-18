@@ -20,7 +20,7 @@ public class MessageHistoryDto {
 
       @Override
       public String toString() {
-            return "sender='" + sender + '\'' +
+            return "{sender='" + sender + '\'' +
                     ", content='" + content + '\'' +
                     '}';
       }
